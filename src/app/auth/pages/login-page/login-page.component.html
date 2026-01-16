@@ -1,0 +1,88 @@
+
+  <div class="text-sm text-red-500 mt-1 text-center">
+  {{ errorMessage() }}
+  </div>
+
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="register-form
+             bg-zinc-900
+             text-white
+             p-8 md:p-10
+             max-w-md
+             mx-auto
+             rounded-lg
+             shadow-2xl
+             shadow-black/50
+             mt-12">
+
+  <h2 class="text-3xl font-bold text-center mb-8">
+    Iniciar Sesión
+  </h2>
+
+  <div class="mb-5">
+    <label for="email" class="block text-sm font-semibold text-gray-300 mb-2">
+      Correo Electrónico
+    </label>
+    <input type="email" id="email" formControlName="email" class="w-full
+                   p-3
+                   bg-zinc-800
+                   border border-zinc-700
+                   rounded-md
+                   text-white
+                   focus:border-white
+                   focus:ring-1
+                   focus:ring-white
+                   transition duration-200" [class.border-red-500]="formUtils.isValidField(loginForm,'email')">
+
+    @if (formUtils.isValidField(loginForm,'email')) {
+    <div class="text-sm text-red-500 mt-1">
+      {{ formUtils.getFieldError(loginForm, 'email') }}
+    </div>
+    }
+  </div>
+
+  <div class="mb-8">
+    <label for="password" class="block text-sm font-semibold text-gray-300 mb-2">
+      Contraseña
+    </label>
+    <input type="password" id="password" formControlName="password" class="w-full
+                   p-3
+                   bg-zinc-800
+                   border border-zinc-700
+                   rounded-md
+                   text-white
+                   focus:border-white
+                   focus:ring-1
+                   focus:ring-white
+                   transition duration-200" [class.border-red-500]="formUtils.isValidField(loginForm,'password')">
+
+    @if (formUtils.isValidField(loginForm,'password')) {
+    <div class="text-sm text-red-500 mt-1">
+      {{ formUtils.getFieldError(loginForm,'password') }}
+    </div>
+    }
+  </div>
+
+  <button type="submit" [disabled]="loginForm.invalid" class="w-full
+               py-3
+               font-bold
+               rounded-full
+               bg-orange-500
+               text-black
+               hover:bg-orange-400
+               disabled:bg-gray-600
+               disabled:text-gray-400
+               transition duration-200">
+    Ingresar
+  </button>
+  <a routerLink="/auth/register" class="text-sm text-orange-500 hover:text-white transition">
+    ¿No tienes cuenta? Regístrate
+  </a>
+
+</form>
+
+
+<div class="bg-zinc-900 p-2 rounded-2xl text-center mt-4 text-gray-300">
+   <span class="font-bold">credenciales de prueba:</span> <br>
+  email: usuario@usuario.com <br>
+  contraseña: usuario12345
+</div>

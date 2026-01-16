@@ -1,0 +1,117 @@
+
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()"
+      class="register-form
+             bg-zinc-900           /* Fondo muy oscuro: #181818 */
+             text-white
+             p-8 md:p-10
+             max-w-md
+             mx-auto
+             rounded-lg
+             shadow-2xl
+             shadow-black/50
+             mt-12">
+
+    <h2 class="text-3xl font-bold text-center mb-8">
+        Registrarse
+    </h2>
+
+    <div class="mb-5">
+        <label for="username" class="block text-sm font-semibold text-gray-300 mb-2">
+            Nombre de Usuario
+        </label>
+        <input
+            type="text"
+            id="username"
+            formControlName="username"
+            class="w-full
+                   p-3
+                   bg-zinc-800
+                   border border-zinc-700
+                   rounded-md
+                   text-white
+                   focus:border-white
+                   focus:ring-1
+                   focus:ring-white
+                   transition duration-200"
+            [class.border-red-500]="formUtils.isValidField(registerForm,'username')">
+
+        @if (formUtils.isValidField(registerForm,'username')) {
+            <div class="text-sm text-red-500 mt-1">
+                {{ formUtils.getFieldError(registerForm,'username') }}
+            </div>
+        }
+    </div>
+
+    <div class="mb-5">
+        <label for="email" class="block text-sm font-semibold text-gray-300 mb-2">
+            Correo Electrónico
+        </label>
+        <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="w-full
+                   p-3
+                   bg-zinc-800
+                   border border-zinc-700
+                   rounded-md
+                   text-white
+                   focus:border-white
+                   focus:ring-1
+                   focus:ring-white
+                   transition duration-200"
+            [class.border-red-500]="formUtils.isValidField(registerForm,'email')">
+
+        @if (formUtils.isValidField(registerForm,'email')) {
+            <div class="text-sm text-red-500 mt-1">
+                {{ formUtils.getFieldError(registerForm, 'email') }}
+            </div>
+        }
+    </div>
+
+    <div class="mb-8">
+        <label for="password" class="block text-sm font-semibold text-gray-300 mb-2">
+            Contraseña
+        </label>
+        <input
+            type="password"
+            id="password"
+            formControlName="password"
+            class="w-full
+                   p-3
+                   bg-zinc-800
+                   border border-zinc-700
+                   rounded-md
+                   text-white
+                   focus:border-white
+                   focus:ring-1
+                   focus:ring-white
+                   transition duration-200"
+            [class.border-red-500]="formUtils.isValidField(registerForm,'password')">
+
+        @if (formUtils.isValidField(registerForm,'password')) {
+            <div class="text-sm text-red-500 mt-1">
+                {{ formUtils.getFieldError(registerForm,'password') }}
+            </div>
+        }
+    </div>
+
+    <button
+        type="submit"
+        [disabled]="registerForm.invalid"
+        class="w-full
+               py-3
+               font-bold
+               rounded-full
+               bg-orange-500
+               text-black
+               hover:bg-orange-400
+               disabled:bg-gray-600
+               disabled:text-gray-400
+               transition duration-200">
+        Registrarse
+    </button>
+    <a routerLink="/auth/login" class="text-sm text-orange-500 hover:text-white transition">
+        ¿Ya tienes cuenta? Ingresa
+    </a>
+</form>

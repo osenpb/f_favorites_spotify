@@ -1,0 +1,60 @@
+<div class="bg-gray-800 p-4 sm:p-6 rounded-xl shadow-2xl">
+  <h2 class="text-xl font-bold mb-6">Búsqueda de Canciones</h2>
+
+  <div class="relative mb-6">
+    <input [value]="searchQuery()" (input)="searchQuery.set($any($event.target).value)" (keyup.enter)="search()"
+      type="text" placeholder="Buscar canción…" class="w-full py-3 pl-4 pr-10 rounded-full bg-gray-700
+                 text-white placeholder-gray-400
+                 focus:outline-none focus:ring-2 focus:ring-orange-500" [disabled]="isLoading()" />
+
+    <svg (click)="!isLoading() && search()" class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6
+                 text-gray-400 hover:text-white transition cursor-pointer" fill="none" stroke="currentColor"
+      viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+    </svg>
+  </div>
+
+  <div class="space-y-4 max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">
+
+    @if (isLoading()) {
+    <div class="flex justify-center items-center py-4">
+      <div class="w-7 h-7 border-4 border-gray-500 border-t-orange-500 rounded-full animate-spin"></div>
+    </div>
+    }
+    @else {
+    @for (item of items(); track item.id) {
+
+    <div class="flex items-center justify-between p-3 gap-3
+                   bg-gray-700/50 rounded-lg hover:bg-gray-700
+                   transition duration-200">
+
+      <div class="flex items-center space-x-3 sm:space-x-4 min-w-0 flex-1">
+
+        <img [src]="item.album.images[0].url" alt="album cover"
+          class="w-12 h-12 sm:w-16 lg:w-20 rounded-md object-cover flex-shrink-0" />
+
+        <div class="min-w-0 flex-1">
+          <p class="font-semibold text-sm sm:text-base lg:text-lg truncate">
+            {{ item.name }}
+          </p>
+          <p class="text-xs sm:text-sm text-gray-300 truncate">
+            {{ item.artists[0].name }}
+          </p>
+          <p class="text-[10px] sm:text-xs text-gray-400 truncate">
+            {{ item.album.name }}
+          </p>
+        </div>
+      </div>
+
+      <button (click)="saveSong(item.id, item.name)"
+              class="flex-shrink-0 bg-orange-500/70 hover:bg-orange-500 text-white
+                     text-[10px] sm:text-xs font-bold py-1.5 px-3 rounded-full transition">
+        Guardar
+      </button>
+    </div>
+
+    }
+    }
+  </div>
+</div>
